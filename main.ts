@@ -29,5 +29,11 @@ for someone who has already moved out.
 // entry is byte-identical on every run regardless of how the literal ends.
 const TEXT = POEM.replace(/\n*$/, "\n");
 
+// Entry gate: the bounty requires 1–1000 chars. Fail loudly here so a
+// future poem edit can never silently produce an invalid entry.
+if (TEXT.length < 1 || TEXT.length > 1000) {
+  throw new Error(`entry length ${TEXT.length} is outside the 1–1000 char gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", TEXT, "utf8");
